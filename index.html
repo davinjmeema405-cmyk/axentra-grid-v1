@@ -4,84 +4,67 @@
   <title>Axentra-Grid™ V1</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      background: #0f172a;
-      color: white;
-      text-align: center;
-    }
-
-    header {
-      background: #1e293b;
-      padding: 20px;
-      font-size: 22px;
-      font-weight: bold;
-    }
-
-    .container {
-      padding: 20px;
-    }
-
-    .card {
-      background: #1e293b;
-      padding: 20px;
-      margin: 15px 0;
-      border-radius: 10px;
-    }
-
-    button {
-      padding: 10px 15px;
-      border: none;
-      border-radius: 6px;
-      margin-top: 10px;
-      background: #3b82f6;
-      color: white;
-      font-size: 14px;
-    }
-
-    button:hover {
-      background: #2563eb;
-    }
-
-    footer {
-      margin-top: 30px;
-      font-size: 12px;
-      opacity: 0.7;
-    }
-  </style>
-</head>
-
-<body>
+    <body>
 
 <header>
   Axentra-Grid™ V1
 </header>
 
+<nav style="display:flex; justify-content:space-around; background:#1e293b; padding:10px;">
+  <button onclick="showSection('login')">Login/Sign Up</button>
+  <button onclick="showSection('marketplace')">Marketplace</button>
+  <button onclick="showSection('booking')">Booking</button>
+  <button onclick="showSection('directory')">Directory</button>
+</nav>
+
 <div class="container">
 
-  <div class="card">
+  <!-- Login/Sign Up Section -->
+  <div id="login" class="card">
+    <h3>Login / Sign Up</h3>
+    <label>Email:</label>
+    <input type="email" id="loginEmail" placeholder="Email">
+    <label>Password:</label>
+    <input type="password" id="loginPassword" placeholder="Password">
+    <button onclick="loginUser()">Login</button>
+    <button onclick="signupUser()">Sign Up</button>
+    <p id="loginMessage" style="margin-top:10px;"></p>
+  </div>
+
+  <!-- Marketplace Section -->
+  <div id="marketplace" class="card" style="display:none;">
     <h3>Marketplace</h3>
     <p>Buy & sell products locally.</p>
     <button onclick="alert('Marketplace coming soon.')">Enter</button>
+    <div class="card">
+      <p>Axentra-Pay™ (Placeholder)</p>
+      <button onclick="alert('Axentra-Pay integration coming soon.')">Pay Now</button>
+    </div>
   </div>
 
-  <div class="card">
+  <!-- Booking Section -->
+  <div id="booking" class="card" style="display:none;">
     <h3>Booking</h3>
     <p>Book services & appointments.</p>
-    <button onclick="alert('Booking system coming soon.')">Enter</button>
+    <label>Name:</label>
+    <input type="text" id="bname" placeholder="Your Name">
+    <label>Email:</label>
+    <input type="email" id="bemail" placeholder="Your Email">
+    <label>Date:</label>
+    <input type="date" id="bdate">
+    <label>Time:</label>
+    <input type="time" id="btime">
+    <button onclick="confirmBooking()">Book Now</button>
+    <p id="booking-confirmation" style="margin-top:10px;"></p>
   </div>
 
-  <div class="card">
+  <!-- Directory Section -->
+  <div id="directory" class="card" style="display:none;">
     <h3>Business Directory</h3>
-    <p>Discover verified businesses.</p>
-    <button onclick="alert('Directory coming soon.')">Enter</button>
-  </div>
-
-  <div class="card">
-    <h3>Axentra-Pay™</h3>
-    <p>Integrated payment layer (Phase 2).</p>
-    <button onclick="alert('Axentra-Pay integration coming soon.')">Learn More</button>
+    <input type="text" id="search" placeholder="Search business..." oninput="filterDirectory()">
+    <div class="card">Business A - Contact: 0961234567</div>
+    <div class="card">Business B - Contact: 0979876543</div>
+    <div class="card">Business C - Contact: 0955555555</div>
   </div>
 
 </div>
@@ -90,5 +73,63 @@
   © 2026 Axentra-Grid™ | Founder: Davin J Meema
 </footer>
 
+<script>
+  // Navigation
+  function showSection(id){
+    ['login','marketplace','booking','directory'].forEach(s => {
+      document.getElementById(s).style.display = s===id ? 'block' : 'none';
+    });
+  }
+
+  // Placeholder login/signup
+  function loginUser(){
+    let email = document.getElementById('loginEmail').value;
+    let password = document.getElementById('loginPassword').value;
+    if(email && password){
+      alert(`Logged in (placeholder): ${email}`);
+      document.getElementById('loginMessage').textContent = "Login successful (placeholder)";
+    } else {
+      alert('Please enter email and password');
+    }
+  }
+
+  function signupUser(){
+    let email = document.getElementById('loginEmail').value;
+    let password = document.getElementById('loginPassword').value;
+    if(email && password){
+      alert(`Signed up (placeholder): ${email}`);
+      document.getElementById('loginMessage').textContent = "Sign up successful (placeholder)";
+    } else {
+      alert('Please enter email and password');
+    }
+  }
+
+  // Booking confirmation
+  function confirmBooking(){
+    let name = document.getElementById('bname').value;
+    let email = document.getElementById('bemail').value;
+    let date = document.getElementById('bdate').value;
+    let time = document.getElementById('btime').value;
+    if(name && email && date && time){
+      let msg = `Booking Confirmed: ${name}, ${email}, ${date} at ${time}`;
+      alert(msg);
+      document.getElementById('booking-confirmation').textContent = msg;
+    } else {
+      alert('Please fill all fields.');
+    }
+  }
+
+  // Directory search filter
+  function filterDirectory(){
+    let input = document.getElementById('search').value.toLowerCase();
+    document.querySelectorAll('#directory .card').forEach(c => {
+      if(c.textContent.toLowerCase().includes(input)){
+        c.style.display='block';
+      } else if(!c.querySelector('input')){ // Keep search box visible
+        c.style.display='none';
+      }
+    });
+  }
+</script>
+
 </body>
-</html>2026
