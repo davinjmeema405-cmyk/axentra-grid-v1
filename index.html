@@ -4,47 +4,131 @@
   <title>Axentra-Grid™ V1</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
-    <body>
+    <!DOCTYPE html>
+<html>
+<head>
+  <title>Axentra-Grid V1</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f0f2f5;
+    }
+    header {
+      background: #1e293b;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 1.6em;
+      font-weight: bold;
+    }
+    nav {
+      display: flex;
+      justify-content: space-around;
+      background: #334155;
+      padding: 10px 0;
+    }
+    nav button {
+      background: #1e293b;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-size: 0.9em;
+      cursor: pointer;
+    }
+    nav button:hover {
+      background: #64748b;
+    }
+    .container {
+      padding: 15px;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 0.9em;
+    }
+    button.action {
+      width: 100%;
+      padding: 12px;
+      margin-top: 5px;
+      background: #1e293b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    button.action:hover {
+      background: #334155;
+    }
+    p.message {
+      margin-top: 10px;
+      color: green;
+      font-weight: bold;
+      font-size: 0.95em;
+    }
+    h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: #1e293b;
+    }
+    .icon {
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
 
-<header>
-  Axentra-Grid™ V1
-</header>
+<header>Axentra-Grid™ V1</header>
 
-<nav style="display:flex; justify-content:space-around; background:#1e293b; padding:10px;">
-  <button onclick="showSection('login')">Login/Sign Up</button>
-  <button onclick="showSection('marketplace')">Marketplace</button>
-  <button onclick="showSection('booking')">Booking</button>
-  <button onclick="showSection('directory')">Directory</button>
+<nav>
+  <button onclick="showSection('login')">👤 Login</button>
+  <button onclick="showSection('marketplace')">🛒 Marketplace</button>
+  <button onclick="showSection('booking')">📅 Booking</button>
+  <button onclick="showSection('directory')">📂 Directory</button>
 </nav>
 
 <div class="container">
 
   <!-- Login/Sign Up Section -->
   <div id="login" class="card">
-    <h3>Login / Sign Up</h3>
+    <h3>👤 Login / Sign Up</h3>
     <label>Email:</label>
     <input type="email" id="loginEmail" placeholder="Email">
     <label>Password:</label>
     <input type="password" id="loginPassword" placeholder="Password">
-    <button onclick="loginUser()">Login</button>
-    <button onclick="signupUser()">Sign Up</button>
-    <p id="loginMessage" style="margin-top:10px;"></p>
+    <button class="action" onclick="loginUser()">Login</button>
+    <button class="action" onclick="signupUser()">Sign Up</button>
+    <p id="loginMessage" class="message"></p>
   </div>
 
   <!-- Marketplace Section -->
   <div id="marketplace" class="card" style="display:none;">
-    <h3>Marketplace</h3>
+    <h3>🛒 Marketplace</h3>
     <p>Buy & sell products locally.</p>
-    <button onclick="alert('Marketplace coming soon.')">Enter</button>
-    <div class="card">
-      <p>Axentra-Pay™ (Placeholder)</p>
-      <button onclick="alert('Axentra-Pay integration coming soon.')">Pay Now</button>
+    <button class="action" onclick="alert('Marketplace coming soon!')">Enter Marketplace</button>
+    <div class="card" style="margin-top:10px;">
+      <p>💳 Axentra-Pay (Placeholder)</p>
+      <button class="action" onclick="alert('Axentra-Pay integration coming soon!')">Pay Now</button>
     </div>
   </div>
 
   <!-- Booking Section -->
   <div id="booking" class="card" style="display:none;">
-    <h3>Booking</h3>
+    <h3>📅 Booking</h3>
     <p>Book services & appointments.</p>
     <label>Name:</label>
     <input type="text" id="bname" placeholder="Your Name">
@@ -54,82 +138,66 @@
     <input type="date" id="bdate">
     <label>Time:</label>
     <input type="time" id="btime">
-    <button onclick="confirmBooking()">Book Now</button>
-    <p id="booking-confirmation" style="margin-top:10px;"></p>
+    <button class="action" onclick="confirmBooking()">Book Now</button>
+    <p id="bookingMessage" class="message"></p>
   </div>
 
   <!-- Directory Section -->
   <div id="directory" class="card" style="display:none;">
-    <h3>Business Directory</h3>
-    <input type="text" id="search" placeholder="Search business..." oninput="filterDirectory()">
-    <div class="card">Business A - Contact: 0961234567</div>
-    <div class="card">Business B - Contact: 0979876543</div>
-    <div class="card">Business C - Contact: 0955555555</div>
+    <h3>📂 Directory</h3>
+    <p>Explore local businesses and services.</p>
+    <button class="action" onclick="alert('Directory coming soon!')">Enter Directory</button>
   </div>
 
 </div>
 
-<footer>
-  © 2026 Axentra-Grid™ | Founder: Davin J Meema
-</footer>
-
 <script>
-  // Navigation
-  function showSection(id){
-    ['login','marketplace','booking','directory'].forEach(s => {
-      document.getElementById(s).style.display = s===id ? 'block' : 'none';
+  // Show the selected section and hide others
+  function showSection(id) {
+    const sections = ['login', 'marketplace', 'booking', 'directory'];
+    sections.forEach(sec => {
+      document.getElementById(sec).style.display = (sec === id) ? 'block' : 'none';
     });
   }
 
-  // Placeholder login/signup
-  function loginUser(){
-    let email = document.getElementById('loginEmail').value;
-    let password = document.getElementById('loginPassword').value;
-    if(email && password){
-      alert(`Logged in (placeholder): ${email}`);
-      document.getElementById('loginMessage').textContent = "Login successful (placeholder)";
+  // Simulated login
+  function loginUser() {
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    const msg = document.getElementById('loginMessage');
+    if(email && password) {
+      msg.textContent = '✅ Logged in successfully!';
     } else {
-      alert('Please enter email and password');
+      msg.textContent = '⚠️ Please enter email & password.';
     }
   }
 
-  function signupUser(){
-    let email = document.getElementById('loginEmail').value;
-    let password = document.getElementById('loginPassword').value;
-    if(email && password){
-      alert(`Signed up (placeholder): ${email}`);
-      document.getElementById('loginMessage').textContent = "Sign up successful (placeholder)";
+  // Simulated sign up
+  function signupUser() {
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    const msg = document.getElementById('loginMessage');
+    if(email && password) {
+      msg.textContent = '✅ Sign up successful!';
     } else {
-      alert('Please enter email and password');
+      msg.textContent = '⚠️ Please enter email & password.';
     }
   }
 
-  // Booking confirmation
-  function confirmBooking(){
-    let name = document.getElementById('bname').value;
-    let email = document.getElementById('bemail').value;
-    let date = document.getElementById('bdate').value;
-    let time = document.getElementById('btime').value;
-    if(name && email && date && time){
-      let msg = `Booking Confirmed: ${name}, ${email}, ${date} at ${time}`;
-      alert(msg);
-      document.getElementById('booking-confirmation').textContent = msg;
+  // Simulated booking
+  function confirmBooking() {
+    const name = document.getElementById('bname').value;
+    const email = document.getElementById('bemail').value;
+    const date = document.getElementById('bdate').value;
+    const time = document.getElementById('btime').value;
+    const msg = document.getElementById('bookingMessage');
+    if(name && email && date && time) {
+      msg.textContent = '✅ Booking confirmed!';
     } else {
-      alert('Please fill all fields.');
+      msg.textContent = '⚠️ Please fill all fields.';
     }
-  }
-
-  // Directory search filter
-  function filterDirectory(){
-    let input = document.getElementById('search').value.toLowerCase();
-    document.querySelectorAll('#directory .card').forEach(c => {
-      if(c.textContent.toLowerCase().includes(input)){
-        c.style.display='block';
-      } else if(!c.querySelector('input')){ // Keep search box visible
-        c.style.display='none';
-      }
-    });
   }
 </script>
 
 </body>
+</html>
